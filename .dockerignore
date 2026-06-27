@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.git
+VIDEOS
+Secciones
+Planificación_Prompt.md
+skills-lock.json
+.claude
+deploy-vps.sh
+astra-site.tar.gz
+*.log
