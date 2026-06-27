@@ -1,4 +1,8 @@
-const BASE_URL = "https://solucionesastra.github.io/astra-motion-assets/VIDEOS";
+// Videos auto-hosteados en /public/videos (mismo origen que la página).
+// GitHub Pages quedó descartado como hosting de video: Fastly devuelve respuestas
+// 206 sin header Content-Range, lo que rompe el seek de <video> en Chrome aunque
+// fetch() funcione bien. Self-host evita el problema y reduce latencia.
+const BASE_URL = "/videos";
 
 export const ASSETS = {
   loader: {
@@ -20,9 +24,5 @@ export const ASSETS = {
   handAstra: {
     video: `${BASE_URL}/5/5-SCROLL-BACKGROUND-ASTRA.mp4`,
     poster: `${BASE_URL}/5/0s.png`,
-  },
-  ctaFinal: {
-    video: `${BASE_URL}/6/6-BACKGROUND-VIDEO-FORMULARIO.mp4`,
-    poster: `${BASE_URL}/6/0s.png`,
   },
 } as const;

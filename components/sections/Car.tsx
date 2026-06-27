@@ -32,7 +32,6 @@ export function Car({ cursorActive }: { cursorActive: boolean }) {
           muted
           playsInline
           preload="metadata"
-          crossOrigin="anonymous"
           className="h-full w-full object-cover"
           style={{
             filter: `drop-shadow(0 0 ${shadowBlur}px rgba(255,255,255,${glowIntensity}))`,
