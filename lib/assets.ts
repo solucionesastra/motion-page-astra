@@ -25,4 +25,7 @@ export const ASSETS = {
     video: `${BASE_URL}/5/5-SCROLL-BACKGROUND-ASTRA.mp4`,
     poster: `${BASE_URL}/5/0s.png`,
   },
+  ctaFinal: {
+    video: `${BASE_URL}/6/6-BACKGROUND-VIDEO-FORMULARIO.mp4`,
+  },
 } as const;

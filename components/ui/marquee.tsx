@@ -18,12 +18,20 @@ export function Marquee() {
   const content = PHRASES.join(" • ") + " • ";
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden">
+    <div
+      className="pointer-events-none absolute inset-x-0 top-[42%] z-0 -translate-y-1/2 overflow-hidden"
+      style={{
+        maskImage:
+          "linear-gradient(90deg, transparent, black 15%, black 85%, transparent)",
+        WebkitMaskImage:
+          "linear-gradient(90deg, transparent, black 15%, black 85%, transparent)",
+      }}
+    >
       <motion.div
         className="flex whitespace-nowrap text-base font-semibold md:text-xl"
         style={{
           color: "transparent",
-          WebkitTextStroke: "1px rgba(255,255,255,0.18)",
+          WebkitTextStroke: "1px rgba(255,255,255,0.12)",
         }}
         animate={reduced ? undefined : { x: ["0%", "-50%"] }}
         transition={

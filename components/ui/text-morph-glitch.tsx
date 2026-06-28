@@ -42,21 +42,24 @@ export function TextMorphGlitch({
 
   return (
     <p className={`font-mono ${className ?? ""}`}>
-      {display.map((ch, i) => {
-        const revealCount = Math.floor(progress * text.length);
-        const isRevealed = i < revealCount;
-        return (
-          <span
-            key={i}
-            style={{
-              color: isRevealed ? "#ffffff" : "#5EEAD4",
-              textShadow: isRevealed ? "none" : "0 0 8px rgba(94,234,212,0.8)",
-            }}
-          >
-            {ch}
-          </span>
-        );
-      })}
+      <span aria-hidden="true">
+        {display.map((ch, i) => {
+          const revealCount = Math.floor(progress * text.length);
+          const isRevealed = i < revealCount;
+          return (
+            <span
+              key={i}
+              style={{
+                color: isRevealed ? "#ffffff" : "#5EEAD4",
+                textShadow: isRevealed ? "none" : "0 0 8px rgba(94,234,212,0.8)",
+              }}
+            >
+              {ch}
+            </span>
+          );
+        })}
+      </span>
+      <span className="sr-only">{text}</span>
     </p>
   );
 }

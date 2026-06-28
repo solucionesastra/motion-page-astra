@@ -4,11 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FallingPattern } from "@/components/ui/falling-pattern";
 import { CtaCard } from "@/components/ui/cta-card";
+import { ASSETS } from "@/lib/assets";
 
 export function CtaFinal() {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
   const reduced = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reduced) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  }, [reduced]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -31,6 +43,18 @@ export function CtaFinal() {
       ref={sectionRef}
       className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#050505] px-6 py-24"
     >
+      <video
+        ref={videoRef}
+        src={ASSETS.ctaFinal.video}
+        muted
+        playsInline
+        loop
+        autoPlay
+        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover opacity-40"
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
       <FallingPattern />
 
       <div className="relative z-10 mb-10 text-center">
