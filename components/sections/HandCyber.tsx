@@ -40,15 +40,18 @@ export function HandCyber({
         playsInline
         preload="metadata"
         className="h-full w-full object-cover"
-        style={{
-          filter: `drop-shadow(0 0 ${shadowBlur}px ${color.replace(
-            "rgb",
-            "rgba"
-          ).replace(")", `,${glowIntensity})`)})`,
-        }}
       />
 
       <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        style={{
+          boxShadow: `inset 0 0 ${shadowBlur}px ${color
+            .replace("rgb", "rgba")
+            .replace(")", `,${glowIntensity})`)}`,
+        }}
+      />
 
       <CursorEffect active={cursorActive} />
 

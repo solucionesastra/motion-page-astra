@@ -31,13 +31,17 @@ export function Horse({ cursorActive }: { cursorActive: boolean }) {
           playsInline
           preload="auto"
           className="h-full w-full object-cover"
-          style={{
-            filter: `drop-shadow(0 0 ${shadowBlur}px rgba(255,255,255,${glowIntensity}))`,
-          }}
         />
       </div>
 
       <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        style={{
+          boxShadow: `inset 0 0 ${shadowBlur}px rgba(255,255,255,${glowIntensity})`,
+        }}
+      />
 
       <div className="absolute bottom-[10%] left-[5%] right-[5%] z-10 md:left-auto md:right-[10%] md:max-w-md">
         <BlurTextAnimation

@@ -33,13 +33,17 @@ export function Car({ cursorActive }: { cursorActive: boolean }) {
           playsInline
           preload="metadata"
           className="h-full w-full object-cover"
-          style={{
-            filter: `drop-shadow(0 0 ${shadowBlur}px rgba(255,255,255,${glowIntensity}))`,
-          }}
         />
       </div>
 
       <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        style={{
+          boxShadow: `inset 0 0 ${shadowBlur}px rgba(255,255,255,${glowIntensity})`,
+        }}
+      />
 
       <div className="absolute top-[20%] left-1/2 z-10 w-full -translate-x-1/2 px-6 text-center">
         <MinimalistTextEffect
